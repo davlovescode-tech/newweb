@@ -347,3 +347,49 @@ footer{display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px 24p
   .rv.pre{opacity:1; transform:none}
   .frame{transform:none}
 }
+
+/* ---------- the hidden page (js/secret.js) ---------- */
+html.sx-open{overflow:hidden}
+.sx{--sx-bg:#09060f; --sx-fg:#ffe6f1; --sx-pink:#ff4fa3; --sx-dim:#a597b4;
+  position:fixed; inset:0; z-index:92; display:flex; overflow:auto; overscroll-behavior:contain;
+  padding:max(20px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(20px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));
+  background:radial-gradient(120% 90% at 50% 110%,#2a0f2c 0,var(--sx-bg) 60%); color:var(--sx-fg); font-family:var(--f-mono);
+  opacity:0; visibility:hidden; transition:opacity .45s,visibility 0s .45s}
+.sx.is-open{opacity:1; visibility:visible; transition:opacity .45s}
+.sx__scan{position:fixed; inset:0; pointer-events:none; background:repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 1px,transparent 1px 3px); mix-blend-mode:screen}
+.sx__x{position:fixed; z-index:3; top:calc(env(safe-area-inset-top,0px) + 14px); right:max(14px,env(safe-area-inset-right,0px)); padding:.7em 1.1em; border-radius:999px;
+  border:1px solid rgba(255,255,255,.28); background:rgba(9,6,15,.6); color:var(--sx-fg); font:500 .68rem var(--f-mono); letter-spacing:.16em; cursor:pointer}
+.sx__x:hover,.sx__x:focus-visible{border-color:var(--sx-pink); color:var(--sx-pink); outline:none}
+.sx__term{position:relative; z-index:1; margin:auto; width:min(520px,100%); display:grid; gap:16px}
+.sx__term.gone{display:none}
+.sx__tag{margin:0; font-size:.7rem; letter-spacing:.3em; color:var(--sx-pink)}
+.sx__form{display:grid; gap:8px; margin:0}
+.sx__form label{font-size:.68rem; letter-spacing:.22em; color:var(--sx-dim)}
+.sx__row{display:flex; align-items:center; gap:10px; padding-bottom:10px; border-bottom:1px solid rgba(255,255,255,.28); transition:border-color .3s}
+.sx__row:focus-within{border-color:var(--sx-pink)}
+.sx__row i{font-style:normal; color:var(--sx-pink)}
+.sx__row input{flex:1; min-width:0; border:0; outline:0; background:transparent; color:var(--sx-fg); caret-color:var(--sx-pink); font:500 16px var(--f-mono); letter-spacing:.24em}
+.sx__row button{flex:none; width:2.4em; height:2.4em; border-radius:50%; border:1px solid rgba(255,255,255,.28); background:transparent; color:var(--sx-fg); font:600 1rem var(--f-mono); cursor:pointer}
+.sx__row button:hover,.sx__row button:focus-visible{background:var(--sx-pink); border-color:var(--sx-pink); color:#12102A; outline:none}
+.sx__msg{margin:0; min-height:1.5em; font-size:.8rem; letter-spacing:.06em; color:var(--sx-dim)}
+.sx__msg.bad{color:var(--sx-pink)}
+.sx__bar{height:2px; background:rgba(255,255,255,.12); overflow:hidden}
+.sx__bar b{display:block; height:100%; background:var(--sx-pink); transform-origin:left; transform:scaleX(0)}
+.sx__term.shake{animation:sxshake .45s}
+@keyframes sxshake{0%,100%{transform:none}20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+.sx__show{position:relative; z-index:1; margin:auto; width:100%; display:grid; justify-items:center; gap:18px; text-align:center; padding:48px 0 24px}
+.sx__show[hidden]{display:none}
+.sx__art{margin:0; max-width:100%; white-space:pre; line-height:1; font-family:var(--f-mono); font-weight:400; letter-spacing:0; color:var(--sx-fg); text-align:left;
+  text-shadow:0 0 .55em rgba(255,79,163,.6),0 0 2.2em rgba(255,79,163,.28)}
+.sx__art .sxl{opacity:1; animation:sxln .35s both}
+@keyframes sxln{from{opacity:0}to{opacity:1}}
+.sx__art.pulse{animation:sxpulse .5s ease-out}
+@keyframes sxpulse{0%{transform:scale(1.014); text-shadow:0 0 .7em rgba(255,79,163,.95),0 0 2.6em rgba(255,79,163,.5)}100%{transform:none}}
+.sx__title{margin:0; font:700 clamp(1.1rem,3.4vw,1.9rem)/1.15 var(--f-display); letter-spacing:.02em; color:var(--sx-pink); animation:sxfade .9s both; text-wrap:balance}
+.sx__note{margin:0; max-width:34em; font:400 clamp(.95rem,2.4vw,1.15rem)/1.55 var(--f-body); color:var(--sx-fg); animation:sxfade .9s both; text-wrap:balance}
+.sx__title[hidden],.sx__note[hidden]{display:none}
+@keyframes sxfade{from{opacity:0; transform:translateY(10px)}to{opacity:1; transform:none}}
+.sx__hearts{position:fixed; inset:0; overflow:hidden; pointer-events:none}
+.sx__hearts i{position:absolute; bottom:-40px; font-style:normal; color:var(--sx-pink); opacity:0; animation:sxheart linear infinite}
+@keyframes sxheart{0%{transform:translate(0,0); opacity:0}12%{opacity:.75}50%{transform:translate(18px,-55vh)}100%{transform:translate(-14px,-115vh); opacity:0}}
+@media (prefers-reduced-motion:reduce){ .sx{transition:none} .sx__title,.sx__note{animation:none !important; opacity:1} }

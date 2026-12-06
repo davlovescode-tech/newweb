@@ -86,8 +86,32 @@ js/themes.js      colour themes
 js/main.js        builds the page from config, scroll effects, interactions
 js/stage.js       WebGL 3D scene (toys, physics, lighting)
 js/audio.js       synth beat, your track, sound effects
+js/secret.js      the hidden page
+tools/seal.js     encrypts your secret art
 assets/           images, audio, video
 ```
+
+## The secret page
+
+A hidden page that shows one piece of ASCII art behind a passphrase. Nothing on the site mentions it.
+
+**Ways in** (tell the right person which one):
+- add `#secret` to the end of the address (the easiest one to share), or
+- tap the round logo top-left seven times, fast, or
+- type the Konami code on a keyboard: ↑ ↑ ↓ ↓ ← → ← → B A
+
+It asks for the passphrase. A wrong one shakes and says access denied. The right one prints the art line by line, pulses it on the beat, and floats hearts behind it. Esc or the button top-right closes it. The passphrase ignores capital letters and extra spaces.
+
+**It is really secret.** The art is not stored as readable text anywhere. `assets/secret/sealed.json` is encrypted (AES-256-GCM, key derived from the passphrase), so nobody reading your public repo or the page source can see it without the passphrase. A weak passphrase can still be guessed, so use a real phrase that only the right person would know, and never put it in the site or repo.
+
+**Put your own art in:**
+1. Save your ASCII art as a plain text file **outside the repo** (or in `secret-source/`, which is git-ignored). Around 60 rows and under 110 columns looks best, and stays readable on phones.
+2. From the repo folder run: `node tools/seal.js path/to/art.txt "your passphrase" --title "Optional big title" --note "Optional message under the art"`
+3. Commit `assets/secret/sealed.json` and push. Do not commit the original art file.
+
+The file that ships right now is a harmless demo heart. Its passphrase is `demo`, so replace it before you share the link.
+
+Needs https (GitHub Pages is fine) or localhost. If `assets/secret/sealed.json` is missing, the secret page quietly does nothing.
 
 ## Keyboard
 

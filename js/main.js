@@ -317,6 +317,8 @@
   $('#playBtn').addEventListener('click', function () { setSound(!D.audio.on); });
   window.addEventListener('keydown', function (e) {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (document.documentElement.classList.contains('sx-open')) return;
+    var tg = e.target && e.target.tagName; if (tg === 'INPUT' || tg === 'TEXTAREA') return;
     if (e.key === 'c' || e.key === 'C') cycleColor();
     if (e.key === 's' || e.key === 'S') setSound(!D.audio.on);
   });

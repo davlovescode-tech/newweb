@@ -1,0 +1,3 @@
+/secret-source/
+*.secret.txt
+.DS_Store
