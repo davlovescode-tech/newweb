@@ -65,7 +65,7 @@ window.SITE = {
       short: 'My very first portfolio website.',
       desc: 'The first portfolio website I ever made. A snapshot of where I started.',
       tags: ['Website', 'Portfolio'],
-      links: [{ label: 'Visit it ', href: 'https://daviscrazyfs.vercel.app' }],                 // TODO  still missing: add [{label:'Visit the site', href:'https://...'}] with the link to the first portfolio
+      links: [{ label: 'Visit it', href: 'https://daviscrazyfs.vercel.app' }],
       image: 'assets/images/first-portfolio.jpg', video: '', gallery: [],
       theme: 'sky'
     },
